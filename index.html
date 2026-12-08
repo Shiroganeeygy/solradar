@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SolRadar — Solana New-Token Early Radar</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">◉</span>
+    <span class="brand-name">SOL<span class="accent">RADAR</span></span>
+    <span class="brand-tag">Solana New-Token Early Radar</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><label>Tokens scanned</label><strong id="stat-scanned">—</strong></div>
+    <div class="stat"><label>Median risk</label><strong id="stat-median">—</strong></div>
+    <div class="stat"><label>Early signals</label><strong id="stat-signals" class="pos">—</strong></div>
+    <div class="stat"><label>Last updated</label><strong id="stat-updated">—</strong></div>
+    <button id="btn-refresh" class="btn">↻ Refresh</button>
+  </div>
+</header>
+
+<section class="panel filters">
+  <div class="field">
+    <label for="f-search">Search</label>
+    <input id="f-search" type="text" placeholder="Token name or mint…" autocomplete="off" />
+  </div>
+  <div class="field">
+    <label for="f-age">Max age (hours)</label>
+    <input id="f-age" type="number" min="0" step="1" placeholder="Any" />
+  </div>
+  <div class="field">
+    <label for="f-liq">Min liquidity (USD)</label>
+    <input id="f-liq" type="number" min="0" step="100" placeholder="Any" />
+  </div>
+  <div class="field">
+    <label for="f-risk">Max risk score</label>
+    <input id="f-risk" type="number" min="0" max="100" step="1" placeholder="100" />
+  </div>
+  <div class="field checkbox">
+    <label><input id="f-signal" type="checkbox" /> Early Signal only</label>
+  </div>
+  <div class="field checkbox">
+    <label><input id="f-watch" type="checkbox" /> Watchlist only</label>
+  </div>
+  <div class="field count"><span id="row-count"></span></div>
+</section>
+
+<main class="layout">
+  <section class="panel table-wrap">
+    <div id="status" class="status">Loading latest Solana pools…</div>
+    <table id="radar">
+      <thead>
+        <tr>
+          <th class="c-star"></th>
+          <th>Token</th>
+          <th class="num">Age</th>
+          <th class="num">Price</th>
+          <th class="num">Liquidity</th>
+          <th class="num">Vol 1h</th>
+          <th class="num">Buys / Sells 1h</th>
+          <th class="num">FDV</th>
+          <th class="num">Δ 1h</th>
+          <th class="num">Risk Score</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <aside id="detail" class="panel detail hidden">
+    <div class="detail-head">
+      <h2 id="d-title">Token detail</h2>
+      <button id="d-close" class="btn btn-small">✕</button>
+    </div>
+    <div id="d-body"></div>
+  </aside>
+</main>
+
+<footer class="foot">
+  Risk Score is an open, client-side heuristic (age · liquidity · sell pressure · buyers · FDV ratio · volatility) — not financial advice.
+  Data: GeckoTerminal + DexScreener public APIs. Auto-refresh every 60s.
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
